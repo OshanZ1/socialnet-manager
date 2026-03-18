@@ -1,37 +1,91 @@
-/* css/style.css */
-/* Bootstrap CSS custom property overrides */
 :root {
---font-heading: 'Source Serif 4', Georgia, serif;
---font-body: 'DM Sans', system-ui, sans-serif;
---clr-header-bg: #1e3a6e;
---clr-page-bg: #dde3ec;
---clr-panel-bg: #f7f8fa;
---clr-panel-border: #c8cdd8;
---clr-blue: #2456b4;
+  --font-heading: 'Source Serif 4', Georgia, serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --clr-header-bg: #1e3a6e;
+  --clr-page-bg: #dde3ec;
+  --clr-panel-bg: #f7f8fa;
+  --clr-panel-border: #c8cdd8;
+  --clr-status-bg: #1e3a6e;
+  --clr-status-text: #ffffff;
+  --radius-lg: 16px;
 }
-html { scroll-behavior: smooth; }
-/* Application wrapper: full-height flex column layout */
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--clr-page-bg);
+}
+
+#app-header {
+  background: var(--clr-header-bg);
+  color: #fff;
+  padding: 18px 24px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+#app-title {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
 #app-wrapper {
-height: calc(100% - var(--header-h));
-display: flex;
-flex-direction: column;
+  min-height: calc(100vh - 84px);
+  display: flex;
+  flex-direction: column;
 }
-/* Panel card styling */
-.sn-panel { /* custom panel card */
-background: var(--clr-panel-bg);
-border: 1px solid var(--clr-panel-border);
-border-radius: var(--radius-lg);
-padding: 1rem 1.1rem;
-flex: 1; min-height: 0; overflow: hidden;
+
+.sn-panel {
+  background: var(--clr-panel-bg);
+  border: 1px solid var(--clr-panel-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.1rem;
+  min-height: 100%;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
 }
-/* Profile picture circular display */
-#profile-pic, .profile-thumb {
-width: 96px;
-height: 96px;
-object-fit: cover;
+
+.profile-thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+  margin-bottom: 12px;
 }
-/* Profile picture hover effect */
-#profile-pic:hover {
-transform: scale(1.05);
-transition: transform 0.2s ease;
+
+.profile-hero-name {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+
+.sn-textbox {
+  background: #fff;
+  border: 1px solid #d7dde7;
+  border-radius: 12px;
+  padding: 0.75rem;
+  text-align: left;
+}
+
+.sn-textbox--tall {
+  min-height: 180px;
+}
+
+.profile-list-box {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.profile-item.active {
+  border-color: #0d6efd;
+  background: #dbeafe;
+}
+
+#status-bar {
+  margin-top: auto;
 }
